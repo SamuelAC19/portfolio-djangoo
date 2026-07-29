@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ projeto.nome }} - Portfólio{% endblock %}
+
+{% block content %}
+
+<section class="projeto-detalhe">
+
+    <div class="projeto-detalhe-topo">
+
+        {% if projeto.imagem %}
+            <img
+                src="{{ projeto.imagem.url }}"
+                alt="{{ projeto.nome }}"
+                class="projeto-detalhe-imagem"
+            >
+        {% endif %}
+
+        <div class="projeto-detalhe-info">
+
+            <span class="subtitle">PROJETO</span>
+
+            <h1>{{ projeto.nome }}</h1>
+
+            <p class="projeto-detalhe-descricao">
+                {{ projeto.descricao }}
+            </p>
+
+            {% if tecnologias %}
+                <div class="tecnologias">
+                    <h2>Tecnologias utilizadas</h2>
+
+                    <div class="tecnologias-lista">
+                        {% for tecnologia in tecnologias %}
+                            <span class="tecnologia-tag">
+                                {{ tecnologia }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="projeto-botoes">
+
+                {% if projeto.link %}
+                    <a
+                        href="{{ projeto.link }}"
+                        target="_blank"
+                        class="btn-primary"
+                    >
+                        Ver projeto →
+                    </a>
+                {% endif %}
+
+                <a
+                    href="{% url 'home' %}#projetos"
+                    class="btn-secondary projeto-voltar"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

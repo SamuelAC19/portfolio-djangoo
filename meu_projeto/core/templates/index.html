@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% block title %}Início - Portfólio{% endblock %}
+{% block content %}
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="hero-subtitle">OLÁ, EU SOU</span>
+
+        <h1>
+            Samuel Alves de Carvalho<br> 
+        </h1>
+
+        <p>
+            Estudante de Licenciatura em Ciências da Computação
+            e desenvolvedor em formação.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projetos" class="btn-primary">
+                Veja meus projetos
+            </a>
+
+            <a href="#contato" class="btn-secondary">
+                 entre em contato
+            </a>
+        </div>
+    </div>
+
+</section>
+<section id="sobre" class="about">
+    {% if dados %}
+        <div class="about-content">
+
+            <div class="about-image">
+                {% if dados.foto %}
+                    <img src="{{ dados.foto.url }}" alt="Foto de {{ dados.nome }}">
+                {% endif %}
+            </div>
+
+            <div class="about-text">
+                <span class="subtitle">SOBRE MIM</span>
+
+                <h2>{{ dados.nome }}</h2>
+
+                <p>{{ dados.descricao }}</p>
+
+                <div class="info">
+                    <p><strong>Curso:</strong> {{ dados.curso }}</p>
+                    <p><strong>Instituição:</strong> {{ dados.instituicao }}</p>
+                    <p><strong>Idade:</strong> {{ dados.idade }} anos</p>
+                </div>
+            </div>
+
+        </div>
+    {% endif %}
+</section>
+
+<section id="experiencias" class="experiencias">
+    <div class="section-title">
+        <span class="subtitle">MINHA TRAJETÓRIA</span>
+        <h2>Experiências</h2>
+    </div>
+
+    {% if experiencias %}
+        <div class="timeline">
+
+            {% for exp in experiencias %}
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+                        <span class="timeline-date">
+                            {{ exp.data_inicio|date:"m/Y" }}
+
+                            {% if exp.data_fim %}
+                                — {{ exp.data_fim|date:"m/Y" }}
+                            {% else %}
+                                — Atual
+                            {% endif %}
+                        </span>
+
+                        <h3>{{ exp.titulo }}</h3>
+
+                        <p>{{ exp.descricao }}</p>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p>Nenhuma experiência cadastrada ainda.</p>
+    {% endif %}
+</section>
+
+<section id="habilidades" class="habilidades">
+    <div class="section-title">
+        <span class="subtitle">O QUE EU SEI</span>
+        <h2>Habilidades</h2>
+    </div>
+
+    {% if habilidades %}
+        <div class="habilidades-grid">
+            {% for habilidade in habilidades %}
+                <div class="habilidade-card">
+                    <h3>{{ habilidade.nome }}</h3>
+                    <span>{{ habilidade.nivel }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Nenhuma habilidade cadastrada ainda.</p>
+    {% endif %}
+</section>
+
+<section id="projetos" class="projetos">
+    <div class="section-title">
+        <span class="subtitle">MEU TRABALHO</span>
+        <h2>Projetos</h2>
+    </div>
+
+    {% if projetos %}
+        <div class="projetos-grid">
+
+            {% for projeto in projetos %}
+                <article class="projeto-card">
+
+                    {% if projeto.imagem %}
+                        <img 
+                            src="{{ projeto.imagem.url }}" 
+                            alt="{{ projeto.nome }}"
+                            class="projeto-imagem"
+                        >
+                    {% endif %}
+
+                    <div class="projeto-conteudo">
+                        <h3>{{ projeto.nome }}</h3>
+
+                        <p>{{ projeto.descricao }}</p>
+
+                        {% if projeto.link %}
+                            <a 
+                                href="{{ projeto.link }}" 
+                                target="_blank"
+                                class="projeto-link"
+                            >
+                                Ver projeto →
+                            </a>
+                        {% endif %}
+                        <a
+    href="{% url 'detalhe_projeto' projeto.id %}"
+    class="projeto-link"
+>
+    Ver detalhes →
+</a>
+                    </div>
+
+                </article>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p>Nenhum projeto cadastrado ainda.</p>
+    {% endif %}
+</section>
+
+<section id="contato" class="contact">
+    <div class="section-title">
+        <span class="subtitle">FALE COMIGO</span>
+        <h2>Contato</h2>
+    </div>
+
+    <p class="contact-text">
+        Quer conversar sobre um projeto, tecnologia ou oportunidade?
+        Entre em contato comigo através das minhas redes.
+    </p>
+
+    {% if dados %}
+        <div class="social-links">
+
+            {% if dados.whatsapp %}
+                <a href="{{ dados.whatsapp }}" target="_blank" class="social-link">
+                    <span>📱</span>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <small>Fale comigo</small>
+                    </div>
+                </a>
+            {% endif %}
+
+            {% if dados.instagram %}
+                <a href="{{ dados.instagram }}" target="_blank" class="social-link">
+                    <span>📸</span>
+                    <div>
+                        <strong>Instagram</strong>
+                        <small>Meu perfil</small>
+                    </div>
+                </a>
+            {% endif %}
+
+            {% if dados.linkedin %}
+                <a href="{{ dados.linkedin }}" target="_blank" class="social-link">
+                    <span>💼</span>
+                    <div>
+                        <strong>LinkedIn</strong>
+                        <small>Meu perfil profissional</small>
+                    </div>
+                </a>
+            {% endif %}
+
+            {% if dados.github %}
+                <a href="{{ dados.github }}" target="_blank" class="social-link">
+                    <span>💻</span>
+                    <div>
+                        <strong>GitHub</strong>
+                        <small>Meus projetos</small>
+                    </div>
+                </a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}
